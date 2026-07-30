@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+.vite/
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local tooling / assistant state (not part of the project)
+.claude/
+.omc/
