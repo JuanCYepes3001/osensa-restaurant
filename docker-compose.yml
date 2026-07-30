@@ -16,6 +16,7 @@ services:
       MQTT_PORT: 9001
       MQTT_TRANSPORT: websockets
       MQTT_WS_PATH: /mqtt
+      MQTT_TLS: ${MQTT_TLS:-false}
       TABLE_COUNT: ${TABLE_COUNT:-6}
       MIN_PREP_SECONDS: ${MIN_PREP_SECONDS:-8}
       MAX_PREP_SECONDS: ${MAX_PREP_SECONDS:-20}

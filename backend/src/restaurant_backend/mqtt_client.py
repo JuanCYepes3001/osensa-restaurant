@@ -40,6 +40,7 @@ class OrderProcessor:
                     port=self._settings.mqtt_port,
                     transport=self._settings.mqtt_transport,
                     websocket_path=self._settings.mqtt_websocket_path,
+                    tls_params=aiomqtt.TLSParameters() if self._settings.mqtt_tls else None,
                     identifier="restaurant-backend",
                 ) as client:
                     self._client = client

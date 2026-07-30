@@ -14,6 +14,7 @@ class Settings:
     mqtt_port: int
     mqtt_transport: MqttTransport
     mqtt_websocket_path: str
+    mqtt_tls: bool
     table_count: int
     min_prep_seconds: float
     max_prep_seconds: float
@@ -29,6 +30,7 @@ class Settings:
             mqtt_port=int(os.environ.get("MQTT_PORT", "9001")),
             mqtt_transport=transport,
             mqtt_websocket_path=os.environ.get("MQTT_WS_PATH", "/mqtt"),
+            mqtt_tls=os.environ.get("MQTT_TLS", "false").lower() == "true",
             table_count=int(os.environ.get("TABLE_COUNT", "6")),
             min_prep_seconds=float(os.environ.get("MIN_PREP_SECONDS", "8")),
             max_prep_seconds=float(os.environ.get("MAX_PREP_SECONDS", "20")),
