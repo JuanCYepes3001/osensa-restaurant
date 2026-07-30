@@ -1,5 +1,7 @@
 # Osensa Restaurant — Order Simulator
 
+**Live demo:** https://frontend-production-0dd0.up.railway.app
+
 A simulation of a restaurant ordering app for 6 tables. Each table can order
 food independently; the order goes through *Order Taken* and, after a random
 delay (simulating the kitchen), *Order Complete*.
@@ -122,6 +124,11 @@ npm run dev                  # requires VITE_MQTT_WS_URL pointing at a real brok
   reach the plain-`ws://` broker and the UI will hang on "Loading tables…".
   Chrome/Firefox with default settings are unaffected. Fix for local use: turn
   that shield off for `localhost` (or globally), or run the broker behind TLS.
+  The hosted demo sidesteps this entirely: the broker's public domain is
+  TLS-terminated (`wss://`) end to end, so both the browser and the backend
+  connect the same way regardless of browser shield settings. `MQTT_TLS=true`
+  (backend) enables the corresponding TLS client connection — see
+  `backend/src/restaurant_backend/mqtt_client.py`.
 - **Limited test coverage.** Only the backend's state machine (pure logic, no
   I/O) is covered with `pytest`. There are no integration tests against a real
   broker, nor end-to-end frontend tests.
