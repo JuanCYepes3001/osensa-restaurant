@@ -32,27 +32,25 @@
   .card {
     position: relative;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 3px;
     background: var(--surface);
-    padding: 1.25rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
     overflow: hidden;
-    transition: transform 150ms ease, box-shadow 150ms ease;
+    transition: border-color 150ms ease;
   }
 
   .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(20, 24, 32, 0.08);
+    border-color: var(--accent-color);
   }
 
   .card::before {
     content: '';
     position: absolute;
     inset: 0 0 auto 0;
-    height: 4px;
+    height: 5px;
     background: var(--accent-color);
   }
 
@@ -133,9 +131,9 @@
 
   .order-btn {
     margin-top: auto;
-    padding: 0.65rem 1rem;
+    padding: 0.8rem 1rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 3px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
     font-weight: 600;

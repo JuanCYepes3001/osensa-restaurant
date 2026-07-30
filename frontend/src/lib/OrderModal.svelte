@@ -52,7 +52,7 @@
 
   .modal {
     background: var(--surface);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 1.5rem;
     width: 100%;
     max-width: 360px;
@@ -75,7 +75,7 @@
   input {
     padding: 0.6rem 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     font-size: 1rem;
     background: var(--surface);
     color: var(--text);
@@ -97,7 +97,7 @@
 
   button {
     padding: 0.6rem 1.1rem;
-    border-radius: 8px;
+    border-radius: 4px;
     font-weight: 600;
     cursor: pointer;
     border: 1px solid transparent;

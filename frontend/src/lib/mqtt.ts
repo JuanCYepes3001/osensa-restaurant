@@ -5,7 +5,6 @@ import { CONFIG_TOPIC, TABLE_STATE_TOPIC_FILTER, parseTableIdFromStateTopic, tab
 
 const MQTT_URL = import.meta.env.VITE_MQTT_WS_URL ?? 'ws://localhost:9001/mqtt'
 
-export const connected = writable(false)
 export const tableIds = writable<number[]>([])
 export const totalTables = writable(0)
 export const tablesById = writable<Record<number, TableState>>({})
@@ -21,13 +20,10 @@ export function connectToBroker(): void {
   })
 
   client.on('connect', () => {
-    connected.set(true)
     client?.subscribe(CONFIG_TOPIC, { qos: 1 })
     client?.subscribe(TABLE_STATE_TOPIC_FILTER, { qos: 1 })
   })
 
-  client.on('reconnect', () => connected.set(false))
-  client.on('close', () => connected.set(false))
   client.on('error', (err) => console.error('MQTT error', err))
 
   client.on('message', (topic, payload) => {
